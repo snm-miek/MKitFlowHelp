@@ -1,12 +1,1605 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Hello, World!</title>
-	</head>
-	<body>
-		<h1 id="heading">Hello, World!</h1>
-		<p>This page comes from a static asset stored at `public/index.html` as configured in `wrangler.jsonc`.</p>
-	</body>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Figma Node Properties</title>
+</head>
+
+<body>
+
+    <h1>Figma Node Properties</h1>
+    <p>This document describes all available properties of a Figma node, grouped by their function. Designers can use
+        these groups to select which data should be exported for further processing by automation tools.</p>
+
+    <hr>
+
+    <h2>Group Overview</h2>
+
+    <h3 id="group-basic">basic</h3>
+    <p><b>Description:</b> General identification, state, and structural information for any node type.</p>
+    <ul>
+        <li>
+            <b>identity:</b> Basic identification and visibility/locking state of the node.
+
+            <b>Included Properties:</b> <a href="#prop-id">id</a>, <a href="#prop-name">name</a>, <a
+                href="#prop-parent">parent</a>, <a href="#prop-removed">removed</a>, <a href="#prop-type">type</a>, <a
+                href="#prop-locked">locked</a>, <a href="#prop-visible">visible</a>
+        </li>
+        <li>
+            <b>structure:</b> Component structure, relationships, variants, and hierarchy.
+
+            <b>Included Properties:</b> <a href="#prop-componentProperties">componentProperties</a>, <a
+                href="#prop-componentPropertyDefinitions">componentPropertyDefinitions</a>, <a
+                href="#prop-componentPropertyReferences">componentPropertyReferences</a>, <a
+                href="#prop-mainComponent">mainComponent</a>, <a href="#prop-variantProperties">variantProperties</a>,
+            <a href="#prop-variantGroupProperties">variantGroupProperties</a>, <a href="#prop-instances">instances</a>,
+            <a href="#prop-exposedInstances">exposedInstances</a>, <a href="#prop-overrides">overrides</a>, <a
+                href="#prop-stuckNodes">stuckNodes</a>, <a href="#prop-stuckTo">stuckTo</a>, <a
+                href="#prop-sectionContentsHidden">sectionContentsHidden</a>, <a href="#prop-isMask">isMask</a>, <a
+                href="#prop-maskType">maskType</a>, <a href="#prop-expanded">expanded</a>, <a
+                href="#prop-remote">remote</a>, <a href="#prop-key">key</a>, <a
+                href="#prop-detachedInfo">detachedInfo</a>, <a href="#prop-scaleFactor">scaleFactor</a>
+        </li>
+        <li><b>exportSVG:</b> Provides the functionality to export as SVG.</li>
+        <li><b>exportPNG:</b> Provides the functionality to export as PNG.</li>
+        <li><b>exportJPG:</b> Provides the functionality to export as JPG.</li>
+        <li><b>exportJSON:</b> Provides the functionality to export as JSON.</li>
+        <li><b>exportPDF:</b> Provides the functionality to export as PDF.</li>
+    </ul>
+
+    <h3 id="group-analyse">analyse</h3>
+    <p><b>Description:</b> Properties relevant for the programmatic analysis of nodes.</p>
+    <ul>
+        <li>
+            <b>analyse:</b> Basic properties for identifying and analyzing the content of a node.
+
+            <b>Included Properties:</b> <a href="#prop-type">type</a>, <a href="#prop-name">name</a>, <a
+                href="#prop-characters">characters</a>, <a href="#prop-fills">fills</a>, <a
+                href="#prop-absoluteBoundingBox">absoluteBoundingBox</a>
+        </li>
+    </ul>
+
+    <h3 id="group-text">text</h3>
+    <p><b>Description:</b> All properties related to textual content and typography.</p>
+    <ul>
+        <li>
+            <b>content:</b> Raw text content and text selection information.
+
+            <b>Included Properties:</b> <a href="#prop-characters">characters</a>, <a
+                href="#prop-hasMissingFont">hasMissingFont</a>, <a href="#prop-selectedTextRange">selectedTextRange</a>,
+            <a href="#prop-autoRename">autoRename</a>
+        </li>
+        <li>
+            <b>font:</b> Font family, size, weight, spacing, alignment, and typographic features.
+
+            <b>Included Properties:</b> <a href="#prop-fontName">fontName</a>, <a href="#prop-fontSize">fontSize</a>, <a
+                href="#prop-fontWeight">fontWeight</a>, <a href="#prop-letterSpacing">letterSpacing</a>, <a
+                href="#prop-lineHeight">lineHeight</a>, <a href="#prop-paragraphSpacing">paragraphSpacing</a>, <a
+                href="#prop-paragraphIndent">paragraphIndent</a>, <a href="#prop-leadingTrim">leadingTrim</a>, <a
+                href="#prop-openTypeFeatures">openTypeFeatures</a>, <a href="#prop-textCase">textCase</a>, <a
+                href="#prop-textDecoration">textDecoration</a>, <a
+                href="#prop-textDecorationColor">textDecorationColor</a>, <a
+                href="#prop-textDecorationOffset">textDecorationOffset</a>, <a
+                href="#prop-textDecorationSkipInk">textDecorationSkipInk</a>, <a
+                href="#prop-textDecorationStyle">textDecorationStyle</a>, <a
+                href="#prop-textDecorationThickness">textDecorationThickness</a>, <a
+                href="#prop-textStyleId">textStyleId</a>, <a href="#prop-textAlignHorizontal">textAlignHorizontal</a>,
+            <a href="#prop-textAlignVertical">textAlignVertical</a>, <a href="#prop-textAutoResize">textAutoResize</a>,
+            <a href="#prop-textTruncation">textTruncation</a>, <a href="#prop-hangingList">hangingList</a>, <a
+                href="#prop-hangingPunctuation">hangingPunctuation</a>, <a href="#prop-maxLines">maxLines</a>
+        </li>
+        <li>
+            <b>other:</b> Other text-specific visual elements.
+
+            <b>Included Properties:</b> <a href="#prop-listSpacing">listSpacing</a>, <a
+                href="#prop-textBackground">textBackground</a>
+        </li>
+    </ul>
+
+    <h3 id="group-colors">colors</h3>
+    <p><b>Description:</b> Color, fill, stroke, opacity, and blend-mode related properties.</p>
+    <ul>
+        <li>
+            <b>fill:</b> Fill paints, geometric fill data, and background settings.
+
+            <b>Included Properties:</b> <a href="#prop-fills">fills</a>, <a href="#prop-fillStyleId">fillStyleId</a>, <a
+                href="#prop-fillGeometry">fillGeometry</a>, <a href="#prop-backgrounds">backgrounds</a>, <a
+                href="#prop-prototypeBackgrounds">prototypeBackgrounds</a>, <a
+                href="#prop-backgroundStyleId">backgroundStyleId</a>
+        </li>
+        <li>
+            <b>stroke:</b> Stroke paints, weight, alignment, and geometry.
+
+            <b>Included Properties:</b> <a href="#prop-strokes">strokes</a>, <a
+                href="#prop-strokeStyleId">strokeStyleId</a>, <a href="#prop-strokeAlign">strokeAlign</a>, <a
+                href="#prop-strokeWeight">strokeWeight</a>, <a href="#prop-strokeCap">strokeCap</a>, <a
+                href="#prop-strokeJoin">strokeJoin</a>, <a href="#prop-strokeGeometry">strokeGeometry</a>, <a
+                href="#prop-dashPattern">dashPattern</a>, <a href="#prop-strokeTopWeight">strokeTopWeight</a>, <a
+                href="#prop-strokeRightWeight">strokeRightWeight</a>, <a
+                href="#prop-strokeBottomWeight">strokeBottomWeight</a>, <a
+                href="#prop-strokeLeftWeight">strokeLeftWeight</a>, <a
+                href="#prop-strokeMiterLimit">strokeMiterLimit</a>
+        </li>
+        <li>
+            <b>visibility:</b> Opacity and layer blend mode settings.
+
+            <b>Included Properties:</b> <a href="#prop-opacity">opacity</a>, <a href="#prop-blendMode">blendMode</a>, <a
+                href="#prop-strokesIncludedInLayout">strokesIncludedInLayout</a>
+        </li>
+    </ul>
+
+    <h3 id="group-layout">layout</h3>
+    <p><b>Description:</b> Position, size, constraints, auto layout, and grid settings.</p>
+    <ul>
+        <li>
+            <b>position:</b> Position and transform of the node on the canvas.
+
+            <b>Included Properties:</b> <a href="#prop-x">x</a>, <a href="#prop-y">y</a>, <a
+                href="#prop-absoluteBoundingBox">absoluteBoundingBox</a>, <a
+                href="#prop-absoluteRenderBounds">absoluteRenderBounds</a>, <a
+                href="#prop-absoluteTransform">absoluteTransform</a>, <a
+                href="#prop-relativeTransform">relativeTransform</a>, <a href="#prop-rotation">rotation</a>
+        </li>
+        <li>
+            <b>size:</b> Dimensions and size constraints.
+
+            <b>Included Properties:</b> <a href="#prop-width">width</a>, <a href="#prop-height">height</a>, <a
+                href="#prop-minWidth">minWidth</a>, <a href="#prop-minHeight">minHeight</a>, <a
+                href="#prop-maxWidth">maxWidth</a>, <a href="#prop-maxHeight">maxHeight</a>, <a
+                href="#prop-targetAspectRatio">targetAspectRatio</a>
+        </li>
+        <li>
+            <b>autoLayout:</b> Auto layout sizing, positioning, spacing, and alignment.
+
+            <b>Included Properties:</b> <a href="#prop-layoutAlign">layoutAlign</a>, <a
+                href="#prop-layoutGrow">layoutGrow</a>, <a href="#prop-layoutMode">layoutMode</a>, <a
+                href="#prop-layoutPositioning">layoutPositioning</a>, <a
+                href="#prop-layoutSizingHorizontal">layoutSizingHorizontal</a>, <a
+                href="#prop-layoutSizingVertical">layoutSizingVertical</a>, <a href="#prop-layoutWrap">layoutWrap</a>,
+            <a href="#prop-itemSpacing">itemSpacing</a>, <a href="#prop-counterAxisSpacing">counterAxisSpacing</a>, <a
+                href="#prop-paddingTop">paddingTop</a>, <a href="#prop-paddingBottom">paddingBottom</a>, <a
+                href="#prop-paddingLeft">paddingLeft</a>, <a href="#prop-paddingRight">paddingRight</a>, <a
+                href="#prop-primaryAxisAlignItems">primaryAxisAlignItems</a>, <a
+                href="#prop-counterAxisAlignItems">counterAxisAlignItems</a>, <a
+                href="#prop-primaryAxisSizingMode">primaryAxisSizingMode</a>, <a
+                href="#prop-counterAxisSizingMode">counterAxisSizingMode</a>, <a
+                href="#prop-numberOfFixedChildren">numberOfFixedChildren</a>, <a
+                href="#prop-strokesIncludedInLayout">strokesIncludedInLayout</a>, <a
+                href="#prop-counterAxisAlignContent">counterAxisAlignContent</a>, <a
+                href="#prop-itemReverseZIndex">itemReverseZIndex</a>
+        </li>
+        <li>
+            <b>grid:</b> Grid layout properties and cell alignment.
+
+            <b>Included Properties:</b> <a href="#prop-layoutGrids">layoutGrids</a>, <a
+                href="#prop-gridStyleId">gridStyleId</a>, <a
+                href="#prop-gridChildHorizontalAlign">gridChildHorizontalAlign</a>, <a
+                href="#prop-gridChildVerticalAlign">gridChildVerticalAlign</a>, <a
+                href="#prop-gridColumnCount">gridColumnCount</a>, <a href="#prop-gridRowCount">gridRowCount</a>, <a
+                href="#prop-gridColumnGap">gridColumnGap</a>, <a href="#prop-gridRowGap">gridRowGap</a>, <a
+                href="#prop-gridColumnSpan">gridColumnSpan</a>, <a href="#prop-gridRowSpan">gridRowSpan</a>, <a
+                href="#prop-gridColumnAnchorIndex">gridColumnAnchorIndex</a>, <a
+                href="#prop-gridRowAnchorIndex">gridRowAnchorIndex</a>, <a
+                href="#prop-gridColumnSizes">gridColumnSizes</a>, <a href="#prop-gridRowSizes">gridRowSizes</a>
+        </li>
+        <li>
+            <b>constraints:</b> Constraints and content overflow behavior.
+
+            <b>Included Properties:</b> <a href="#prop-constraints">constraints</a>, <a
+                href="#prop-clipsContent">clipsContent</a>, <a href="#prop-overflowDirection">overflowDirection</a>
+        </li>
+    </ul>
+
+    <h3 id="group-effects">effects</h3>
+    <p><b>Description:</b> Visual effects including shadows, blur, and corner settings.</p>
+    <ul>
+        <li>
+            <b>shadows_and_glow:</b> Drop shadows, inner shadows, and blur effects.
+
+            <b>Included Properties:</b> <a href="#prop-effects">effects</a>, <a
+                href="#prop-effectStyleId">effectStyleId</a>
+        </li>
+        <li>
+            <b>corners:</b> Corner radius and smoothing values.
+
+            <b>Included Properties:</b> <a href="#prop-cornerRadius">cornerRadius</a>, <a
+                href="#prop-cornerSmoothing">cornerSmoothing</a>, <a href="#prop-topLeftRadius">topLeftRadius</a>, <a
+                href="#prop-topRightRadius">topRightRadius</a>, <a href="#prop-bottomLeftRadius">bottomLeftRadius</a>,
+            <a href="#prop-bottomRightRadius">bottomRightRadius</a>
+        </li>
+    </ul>
+
+    <h3 id="group-shape">shape</h3>
+    <p><b>Description:</b> Properties that define the geometry of vector shapes, polygons, and FigJam shapes.</p>
+    <ul>
+        <li>
+            <b>vector:</b> Detailed vector network data and path mirroring.
+
+            <b>Included Properties:</b> <a href="#prop-vectorNetwork">vectorNetwork</a>, <a
+                href="#prop-vectorPaths">vectorPaths</a>, <a href="#prop-handleMirroring">handleMirroring</a>
+        </li>
+        <li>
+            <b>geometric:</b> Properties for parametric shapes like stars, polygons, and arcs.
+
+            <b>Included Properties:</b> <a href="#prop-shapeType">shapeType</a>, <a
+                href="#prop-pointCount">pointCount</a>, <a href="#prop-innerRadius">innerRadius</a>, <a
+                href="#prop-arcData">arcData</a>, <a href="#prop-booleanOperation">booleanOperation</a>
+        </li>
+    </ul>
+
+    <h3 id="group-interaction">interaction</h3>
+    <p><b>Description:</b> Properties related to prototypes, overlays, and interactive slides.</p>
+    <ul>
+        <li>
+            <b>prototype:</b> Prototype flow starting points, reactions, and backgrounds.
+
+            <b>Included Properties:</b> <a href="#prop-prototypeStartNode">prototypeStartNode</a>, <a
+                href="#prop-reactions">reactions</a>, <a href="#prop-prototypeBackgrounds">prototypeBackgrounds</a>, <a
+                href="#prop-flowStartingPoints">flowStartingPoints</a>, <a href="#prop-hyperlink">hyperlink</a>
+        </li>
+        <li>
+            <b>overlays:</b> Overlay positioning and interaction behavior.
+
+            <b>Included Properties:</b> <a href="#prop-overlayBackground">overlayBackground</a>, <a
+                href="#prop-overlayBackgroundInteraction">overlayBackgroundInteraction</a>, <a
+                href="#prop-overlayPositionType">overlayPositionType</a>
+        </li>
+        <li>
+            <b>slides:</b> Interactive slide settings in FigJam and Slides.
+
+            <b>Included Properties:</b> <a href="#prop-focusedSlide">focusedSlide</a>, <a
+                href="#prop-interactiveSlideElementType">interactiveSlideElementType</a>, <a
+                href="#prop-isSkippedSlide">isSkippedSlide</a>
+        </li>
+    </ul>
+
+    <h3 id="group-figjam">figjam</h3>
+    <p><b>Description:</b> Specific properties for nodes primarily used in FigJam.</p>
+    <ul>
+        <li>
+            <b>connector:</b> Properties for connector lines.
+
+            <b>Included Properties:</b> <a href="#prop-attachedConnectors">attachedConnectors</a>, <a
+                href="#prop-connectorStart">connectorStart</a>, <a href="#prop-connectorEnd">connectorEnd</a>, <a
+                href="#prop-connectorLineType">connectorLineType</a>, <a
+                href="#prop-connectorStartStrokeCap">connectorStartStrokeCap</a>, <a
+                href="#prop-connectorEndStrokeCap">connectorEndStrokeCap</a>
+        </li>
+        <li>
+            <b>table:</b> Properties for tables and cells.
+
+            <b>Included Properties:</b> <a href="#prop-columnIndex">columnIndex</a>, <a
+                href="#prop-rowIndex">rowIndex</a>, <a href="#prop-numColumns">numColumns</a>, <a
+                href="#prop-numRows">numRows</a>
+        </li>
+        <li>
+            <b>codeBlock:</b> Properties for code blocks.
+
+            <b>Included Properties:</b> <a href="#prop-code">code</a>, <a href="#prop-codeLanguage">codeLanguage</a>
+        </li>
+        <li>
+            <b>sticky:</b> Properties for sticky notes and stuck items.
+
+            <b>Included Properties:</b> <a href="#prop-isWideWidth">isWideWidth</a>, <a
+                href="#prop-stuckTo">stuckTo</a>, <a href="#prop-stuckNodes">stuckNodes</a>
+        </li>
+        <li>
+            <b>page:</b> Page-specific properties in FigJam.
+
+            <b>Included Properties:</b> <a href="#prop-isPageDivider">isPageDivider</a>, <a
+                href="#prop-selection">selection</a>
+        </li>
+    </ul>
+
+    <h3 id="group-meta">meta</h3>
+    <p><b>Description:</b> Metadata, export settings, and widget-specific data.</p>
+    <ul>
+        <li>
+            <b>export:</b> Settings for exporting assets.
+
+            <b>Included Properties:</b> <a href="#prop-exportSettings">exportSettings</a>
+        </li>
+        <li>
+            <b>codegen:</b> Properties useful for automatic code generation.
+
+            <b>Included Properties:</b> <a href="#prop-isAsset">isAsset</a>
+        </li>
+        <li>
+            <b>widget:</b> Data relevant for the functioning of widgets.
+
+            <b>Included Properties:</b> <a href="#prop-widgetId">widgetId</a>, <a
+                href="#prop-widgetSyncedState">widgetSyncedState</a>
+        </li>
+        <li>
+            <b>variables:</b> Properties bound to Figma variables.
+
+            <b>Included Properties:</b> <a href="#prop-boundVariables">boundVariables</a>, <a
+                href="#prop-resolvedVariableModes">resolvedVariableModes</a>, <a
+                href="#prop-inferredVariables">inferredVariables</a>, <a
+                href="#prop-explicitVariableModes">explicitVariableModes</a>, <a
+                href="#prop-inferredAutoLayout">inferredAutoLayout</a>
+        </li>
+    </ul>
+
+    <h3 id="group-media">media</h3>
+    <p><b>Description:</b> Embedded or linked media such as images and videos.</p>
+    <ul>
+        <li>
+            <b>images_and_videos:</b> Raster or vector images, and video media node data.
+
+            <b>Included Properties:</b> <a href="#prop-mediaData">mediaData</a>
+        </li>
+        <li>
+            <b>embed:</b> Embedded content and unfurled link data.
+
+            <b>Included Properties:</b> <a href="#prop-embedData">embedData</a>, <a
+                href="#prop-linkUnfurlData">linkUnfurlData</a>
+        </li>
+    </ul>
+
+    <hr>
+    <h2>Complete Property Reference</h2>
+    <table border="1" style="width:100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th style="width:20%; padding: 8px; text-align: left;">Property Name</th>
+                <th style="width:20%; padding: 8px; text-align: left;">Type</th>
+                <th style="width:45%; padding: 8px; text-align: left;">Description</th>
+                <th style="width:15%; padding: 8px; text-align: left;">Group(s)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="prop-absoluteBoundingBox" style="padding: 8px;"><b>absoluteBoundingBox</b></td>
+                <td style="padding: 8px;">Rect</td>
+                <td style="padding: 8px;">The bounds of the node without rendered effects like shadows. `x` and `y` are
+                    the absolute position on the page.</td>
+                <td style="padding: 8px;"><a href="#group-analyse">analyse</a>, <a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-absoluteRenderBounds" style="padding: 8px;"><b>absoluteRenderBounds</b></td>
+                <td style="padding: 8px;">Rect</td>
+                <td style="padding: 8px;">The actual bounds of the node including all visual effects. `null` if the node
+                    is invisible.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-absoluteTransform" style="padding: 8px;"><b>absoluteTransform</b></td>
+                <td style="padding: 8px;">Transform</td>
+                <td style="padding: 8px;">The 3x2 transformation matrix describing the node's position relative to the
+                    page origin.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-annotations" style="padding: 8px;"><b>annotations</b></td>
+                <td style="padding: 8px;">readonly Annotation[]</td>
+                <td style="padding: 8px;">A list of annotations attached to the node.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-arcData" style="padding: 8px;"><b>arcData</b></td>
+                <td style="padding: 8px;">ArcData</td>
+                <td style="padding: 8px;">Describes the properties of an arc (e.g., starting angle, ending angle) for
+                    ellipse nodes.</td>
+                <td style="padding: 8px;"><a href="#group-shape">shape</a></td>
+            </tr>
+            <tr>
+                <td id="prop-attachedConnectors" style="padding: 8px;"><b>attachedConnectors</b></td>
+                <td style="padding: 8px;">ConnectorNode[]</td>
+                <td style="padding: 8px;">An array of `ConnectorNode` elements (connector lines in FigJam) attached to
+                    this node.</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-authorName" style="padding: 8px;"><b>authorName</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">Returns the author's name.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-authorVisible" style="padding: 8px;"><b>authorVisible</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">Indicates whether the author field is visible.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-autoRename" style="padding: 8px;"><b>autoRename</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">If `true`, the node's name in the layers panel is automatically derived from
+                    its text content.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-backgrounds" style="padding: 8px;"><b>backgrounds</b></td>
+                <td style="padding: 8px;">readonly Paint[]</td>
+                <td style="padding: 8px;">The background color of the canvas (currently only supports a single solid
+                    color paint).</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-backgroundStyleId" style="padding: 8px;"><b>backgroundStyleId</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The ID of the style object that controls the background of this node.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-blendMode" style="padding: 8px;"><b>blendMode</b></td>
+                <td style="padding: 8px;">BlendMode</td>
+                <td style="padding: 8px;">The blend mode of the layer (e.g., `MULTIPLY`, `OVERLAY`). Can also be
+                    `PASS_THROUGH`.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-booleanOperation" style="padding: 8px;"><b>booleanOperation</b></td>
+                <td style="padding: 8px;">'UNION' | ...</td>
+                <td style="padding: 8px;">The boolean operation (`UNION`, `INTERSECT`, etc.) used to combine the
+                    children of a `BOOLEAN_OPERATION` node.</td>
+                <td style="padding: 8px;"><a href="#group-shape">shape</a></td>
+            </tr>
+            <tr>
+                <td id="prop-bottomLeftRadius" style="padding: 8px;"><b>bottomLeftRadius</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The corner radius of the bottom-left corner in pixels.</td>
+                <td style="padding: 8px;"><a href="#group-effects">effects</a></td>
+            </tr>
+            <tr>
+                <td id="prop-bottomRightRadius" style="padding: 8px;"><b>bottomRightRadius</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The corner radius of the bottom-right corner in pixels.</td>
+                <td style="padding: 8px;"><a href="#group-effects">effects</a></td>
+            </tr>
+            <tr>
+                <td id="prop-boundVariables" style="padding: 8px;"><b>boundVariables</b></td>
+                <td style="padding: 8px;">object</td>
+                <td style="padding: 8px;">An object listing all variables bound to the properties of this node.</td>
+                <td style="padding: 8px;"><a href="#group-meta">meta</a></td>
+            </tr>
+            <tr>
+                <td id="prop-characters" style="padding: 8px;"><b>characters</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The raw, unformatted text content of a text node.</td>
+                <td style="padding: 8px;"><a href="#group-analyse">analyse</a>, <a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-clipsContent" style="padding: 8px;"><b>clipsContent</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">If `true`, content that extends beyond the frame's boundaries is clipped
+                    (hidden).</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-code" style="padding: 8px;"><b>code</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The text content of a code block node in FigJam.</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-codeLanguage" style="padding: 8px;"><b>codeLanguage</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The programming language of the code block (e.g., `TYPESCRIPT`, `PYTHON`).
+                </td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-columnIndex" style="padding: 8px;"><b>columnIndex</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The column index of a cell (`TABLE_CELL`) relative to its parent table.</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-componentProperties" style="padding: 8px;"><b>componentProperties</b></td>
+                <td style="padding: 8px;">ComponentProperties</td>
+                <td style="padding: 8px;">The properties and values of a component instance.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-componentPropertyDefinitions" style="padding: 8px;"><b>componentPropertyDefinitions</b>
+                </td>
+                <td style="padding: 8px;">ComponentPropertyDefinitions</td>
+                <td style="padding: 8px;">All property definitions (name, type, default value) of a main component.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-componentPropertyReferences" style="padding: 8px;"><b>componentPropertyReferences</b></td>
+                <td style="padding: 8px;">object</td>
+                <td style="padding: 8px;">References to component properties attached to this node (as part of a
+                    component).</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-connectorEnd" style="padding: 8px;"><b>connectorEnd</b></td>
+                <td style="padding: 8px;">ConnectorEndpoint</td>
+                <td style="padding: 8px;">The endpoint of a connector line, including the ID of the connected node and
+                    the precise position.</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-connectorEndStrokeCap" style="padding: 8px;"><b>connectorEndStrokeCap</b></td>
+                <td style="padding: 8px;">ConnectorStrokeCap</td>
+                <td style="padding: 8px;">The shape of the endpoint of a connector line (e.g., `ARROW_EQUILATERAL`).
+                </td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-connectorLineType" style="padding: 8px;"><b>connectorLineType</b></td>
+                <td style="padding: 8px;">'ELBOWED' | ...</td>
+                <td style="padding: 8px;">The path type of a connector line (`ELBOWED`, `STRAIGHT`, or `CURVED`).</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-connectorStart" style="padding: 8px;"><b>connectorStart</b></td>
+                <td style="padding: 8px;">ConnectorEndpoint</td>
+                <td style="padding: 8px;">The starting point of a connector line.</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-connectorStartStrokeCap" style="padding: 8px;"><b>connectorStartStrokeCap</b></td>
+                <td style="padding: 8px;">ConnectorStrokeCap</td>
+                <td style="padding: 8px;">The shape of the starting point of a connector line.</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-constraints" style="padding: 8px;"><b>constraints</b></td>
+                <td style="padding: 8px;">Constraints</td>
+                <td style="padding: 8px;">Defines how a node behaves when its parent is resized (e.g., `SCALE`,
+                    `TOP_BOTTOM`).</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-cornerRadius" style="padding: 8px;"><b>cornerRadius</b></td>
+                <td style="padding: 8px;">number | mixed</td>
+                <td style="padding: 8px;">The radius for all corners if they are the same. Is `mixed` if corner radii
+                    are different.</td>
+                <td style="padding: 8px;"><a href="#group-effects">effects</a></td>
+            </tr>
+            <tr>
+                <td id="prop-cornerSmoothing" style="padding: 8px;"><b>cornerSmoothing</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">A value from 0 to 1 that controls the smoothness of the corners (known as
+                    "Squircle").</td>
+                <td style="padding: 8px;"><a href="#group-effects">effects</a></td>
+            </tr>
+            <tr>
+                <td id="prop-counterAxisAlignContent" style="padding: 8px;"><b>counterAxisAlignContent</b></td>
+                <td style="padding: 8px;">'AUTO' | 'SPACE_BETWEEN'</td>
+                <td style="padding: 8px;">Defines content alignment along the counter axis in an auto-layout with wrap.
+                </td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-counterAxisAlignItems" style="padding: 8px;"><b>counterAxisAlignItems</b></td>
+                <td style="padding: 8px;">'CENTER' | ...</td>
+                <td style="padding: 8px;">Defines the alignment of children along the counter axis in an auto-layout.
+                </td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-counterAxisSizingMode" style="padding: 8px;"><b>counterAxisSizingMode</b></td>
+                <td style="padding: 8px;">'FIXED' | 'AUTO'</td>
+                <td style="padding: 8px;">Defines if the counter axis size is `FIXED` or `AUTO` (hug).</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-counterAxisSpacing" style="padding: 8px;"><b>counterAxisSpacing</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The gap between rows or columns in an auto-layout with wrap.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-dashPattern" style="padding: 8px;"><b>dashPattern</b></td>
+                <td style="padding: 8px;">readonly number[]</td>
+                <td style="padding: 8px;">An array defining the pattern for dashed lines (e.g., `[5, 2]` for 5px dash,
+                    2px gap).</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-defaultVariant" style="padding: 8px;"><b>defaultVariant</b></td>
+                <td style="padding: 8px;">ComponentNode</td>
+                <td style="padding: 8px;">The default variant of a component set (usually the top-left one).</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-description" style="padding: 8px;"><b>description</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The plain-text description of a component or style.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-descriptionMarkdown" style="padding: 8px;"><b>descriptionMarkdown</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The rich-text (Markdown) description of a component or style.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-detachedInfo" style="padding: 8px;"><b>detachedInfo</b></td>
+                <td style="padding: 8px;">DetachedInfo</td>
+                <td style="padding: 8px;">Information about the original main component if this instance was detached.
+                </td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-devStatus" style="padding: 8px;"><b>devStatus</b></td>
+                <td style="padding: 8px;">object</td>
+                <td style="padding: 8px;">The development status of a node (e.g., `READY_FOR_DEV`).</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-documentationLinks" style="padding: 8px;"><b>documentationLinks</b></td>
+                <td style="padding: 8px;">readonly DocumentationLink[]</td>
+                <td style="padding: 8px;">A list of documentation links associated with a component or style.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-documentColorProfile" style="padding: 8px;"><b>documentColorProfile</b></td>
+                <td style="padding: 8px;">'SRGB' | ...</td>
+                <td style="padding: 8px;">The color profile of the document (`SRGB`, `DISPLAY_P3`, or `LEGACY`).</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-documentName" style="padding: 8px;"><b>documentName</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The name of the Figma document.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-editorType" style="padding: 8px;"><b>editorType</b></td>
+                <td style="padding: 8px;">'figma' | ...</td>
+                <td style="padding: 8px;">The current editor type (`figma`, `figjam`, `dev`, or `slides`).</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-effects" style="padding: 8px;"><b>effects</b></td>
+                <td style="padding: 8px;">readonly Effect[]</td>
+                <td style="padding: 8px;">A list of all visual effects on the node (e.g., drop shadows, layer blurs).
+                </td>
+                <td style="padding: 8px;"><a href="#group-effects">effects</a></td>
+            </tr>
+            <tr>
+                <td id="prop-effectStyleId" style="padding: 8px;"><b>effectStyleId</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The ID of the effect style applied to this node.</td>
+                <td style="padding: 8px;"><a href="#group-effects">effects</a></td>
+            </tr>
+            <tr>
+                <td id="prop-embedData" style="padding: 8px;"><b>embedData</b></td>
+                <td style="padding: 8px;">EmbedData</td>
+                <td style="padding: 8px;">Read-only metadata about embedded content (e.g., from a URL).</td>
+                <td style="padding: 8px;"><a href="#group-media">media</a></td>
+            </tr>
+            <tr>
+                <td id="prop-expanded" style="padding: 8px;"><b>expanded</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if the node is expanded in the layers panel to show its children.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-explicitVariableModes" style="padding: 8px;"><b>explicitVariableModes</b></td>
+                <td style="padding: 8px;">object</td>
+                <td style="padding: 8px;">The variable modes explicitly set for this node for each collection.</td>
+                <td style="padding: 8px;"><a href="#group-meta">meta</a></td>
+            </tr>
+            <tr>
+                <td id="prop-exportSettings" style="padding: 8px;"><b>exportSettings</b></td>
+                <td style="padding: 8px;">readonly ExportSettings[]</td>
+                <td style="padding: 8px;">A list of export settings saved on the node (e.g., formats like PNG, SVG, and
+                    their options).</td>
+                <td style="padding: 8px;"><a href="#group-meta">meta</a></td>
+            </tr>
+            <tr>
+                <td id="prop-exposedInstances" style="padding: 8px;"><b>exposedInstances</b></td>
+                <td style="padding: 8px;">InstanceNode[]</td>
+                <td style="padding: 8px;">A list of nested instances whose properties have been made visible on the top
+                    level of this instance.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-fileKey" style="padding: 8px;"><b>fileKey</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The unique key of the Figma file.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-fillGeometry" style="padding: 8px;"><b>fillGeometry</b></td>
+                <td style="padding: 8px;">VectorPaths</td>
+                <td style="padding: 8px;">An array of vector paths representing the fill areas of the object, relative
+                    to the node.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-fills" style="padding: 8px;"><b>fills</b></td>
+                <td style="padding: 8px;">Paint[] | mixed</td>
+                <td style="padding: 8px;">A list of the fills (colors, gradients, images) applied to the node.</td>
+                <td style="padding: 8px;"><a href="#group-analyse">analyse</a>, <a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-fillStyleId" style="padding: 8px;"><b>fillStyleId</b></td>
+                <td style="padding: 8px;">string | mixed</td>
+                <td style="padding: 8px;">The ID of the fill style applied to this node.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-flowStartingPoints" style="padding: 8px;"><b>flowStartingPoints</b></td>
+                <td style="padding: 8px;">readonly object[]</td>
+                <td style="padding: 8px;">A sorted list of all starting points for prototype flows on the page.</td>
+                <td style="padding: 8px;"><a href="#group-interaction">interaction</a></td>
+            </tr>
+            <tr>
+                <td id="prop-focusedSlide" style="padding: 8px;"><b>focusedSlide</b></td>
+                <td style="padding: 8px;">SlideNode</td>
+                <td style="padding: 8px;">The currently focused slide in the single-slide view of Figma Slides.</td>
+                <td style="padding: 8px;"><a href="#group-interaction">interaction</a></td>
+            </tr>
+            <tr>
+                <td id="prop-fontName" style="padding: 8px;"><b>fontName</b></td>
+                <td style="padding: 8px;">FontName | mixed</td>
+                <td style="padding: 8px;">The font (family and style) of the text.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-fontSize" style="padding: 8px;"><b>fontSize</b></td>
+                <td style="padding: 8px;">number | mixed</td>
+                <td style="padding: 8px;">The font size of the text in pixels.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-fontWeight" style="padding: 8px;"><b>fontWeight</b></td>
+                <td style="padding: 8px;">number | mixed</td>
+                <td style="padding: 8px;">The numeric weight of the font (e.g., 400 for Regular, 700 for Bold).</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridChildHorizontalAlign" style="padding: 8px;"><b>gridChildHorizontalAlign</b></td>
+                <td style="padding: 8px;">'CENTER' | ...</td>
+                <td style="padding: 8px;">The horizontal alignment of a child within its grid cell in a grid layout.
+                </td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridChildVerticalAlign" style="padding: 8px;"><b>gridChildVerticalAlign</b></td>
+                <td style="padding: 8px;">'CENTER' | ...</td>
+                <td style="padding: 8px;">The vertical alignment of a child within its grid cell in a grid layout.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridColumnAnchorIndex" style="padding: 8px;"><b>gridColumnAnchorIndex</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The starting column index of a child in a grid layout.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridColumnCount" style="padding: 8px;"><b>gridColumnCount</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The number of columns in an auto-layout in grid mode.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridColumnGap" style="padding: 8px;"><b>gridColumnGap</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The gap between columns in a grid layout.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridColumnSizes" style="padding: 8px;"><b>gridColumnSizes</b></td>
+                <td style="padding: 8px;">GridTrackSize[]</td>
+                <td style="padding: 8px;">Defines the size of each column in a grid layout.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridColumnSpan" style="padding: 8px;"><b>gridColumnSpan</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The number of columns a child spans in a grid layout.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridRowAnchorIndex" style="padding: 8px;"><b>gridRowAnchorIndex</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The starting row index of a child in a grid layout.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridRowCount" style="padding: 8px;"><b>gridRowCount</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The number of rows in an auto-layout in grid mode.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridRowGap" style="padding: 8px;"><b>gridRowGap</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The gap between rows in a grid layout.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridRowSizes" style="padding: 8px;"><b>gridRowSizes</b></td>
+                <td style="padding: 8px;">GridTrackSize[]</td>
+                <td style="padding: 8px;">Defines the size of each row in a grid layout.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridRowSpan" style="padding: 8px;"><b>gridRowSpan</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The number of rows a child spans in a grid layout.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-gridStyleId" style="padding: 8px;"><b>gridStyleId</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The ID of the grid layout style applied to this node.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-guides" style="padding: 8px;"><b>guides</b></td>
+                <td style="padding: 8px;">readonly Guide[]</td>
+                <td style="padding: 8px;">A list of the guides on this page.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-handleMirroring" style="padding: 8px;"><b>handleMirroring</b></td>
+                <td style="padding: 8px;">HandleMirroring | mixed</td>
+                <td style="padding: 8px;">Defines the behavior of anchor point handles of a vector node (e.g.,
+                    `ANGLE_AND_LENGTH` for mirrored handles).</td>
+                <td style="padding: 8px;"><a href="#group-shape">shape</a></td>
+            </tr>
+            <tr>
+                <td id="prop-hangingList" style="padding: 8px;"><b>hangingList</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if list bullets or numbers hang outside the text box.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-hangingPunctuation" style="padding: 8px;"><b>hangingPunctuation</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if punctuation like quotation marks hangs outside the text box.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-hasMissingFont" style="padding: 8px;"><b>hasMissingFont</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if the text uses a font that is not available in the document.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-height" style="padding: 8px;"><b>height</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The height of the node.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-hyperlink" style="padding: 8px;"><b>hyperlink</b></td>
+                <td style="padding: 8px;">HyperlinkTarget | mixed</td>
+                <td style="padding: 8px;">The hyperlink destination of a text layer or a portion of it.</td>
+                <td style="padding: 8px;"><a href="#group-interaction">interaction</a></td>
+            </tr>
+            <tr>
+                <td id="prop-id" style="padding: 8px;"><b>id</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The unique identifier of the node.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-inferredAutoLayout" style="padding: 8px;"><b>inferredAutoLayout</b></td>
+                <td style="padding: 8px;">InferredAutoLayoutResult</td>
+                <td style="padding: 8px;">If the node is not in an auto-layout, this suggests auto-layout properties
+                    based on its children.</td>
+                <td style="padding: 8px;"><a href="#group-meta">meta</a></td>
+            </tr>
+            <tr>
+                <td id="prop-inferredVariables" style="padding: 8px;"><b>inferredVariables</b></td>
+                <td style="padding: 8px;">object</td>
+                <td style="padding: 8px;">An object listing variables that match the raw values of this node's
+                    properties.</td>
+                <td style="padding: 8px;"><a href="#group-meta">meta</a></td>
+            </tr>
+            <tr>
+                <td id="prop-innerRadius" style="padding: 8px;"><b>innerRadius</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">For a star shape, this controls the radius of the inner points, making it more
+                    or less "spiky".</td>
+                <td style="padding: 8px;"><a href="#group-shape">shape</a></td>
+            </tr>
+            <tr>
+                <td id="prop-instances" style="padding: 8px;"><b>instances</b></td>
+                <td style="padding: 8px;">InstanceNode[]</td>
+                <td style="padding: 8px;">A list of all instances of this component in the document.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-interactiveSlideElementType" style="padding: 8px;"><b>interactiveSlideElementType</b></td>
+                <td style="padding: 8px;">'EMBED' | ...</td>
+                <td style="padding: 8px;">The type of interactive element on a slide (e.g., `POLL`, `YOUTUBE`).</td>
+                <td style="padding: 8px;"><a href="#group-interaction">interaction</a></td>
+            </tr>
+            <tr>
+                <td id="prop-isAsset" style="padding: 8px;"><b>isAsset</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if Figma's heuristics detect this node as an asset (icon or image),
+                    useful for codegen.</td>
+                <td style="padding: 8px;"><a href="#group-meta">meta</a></td>
+            </tr>
+            <tr>
+                <td id="prop-isExposedInstance" style="padding: 8px;"><b>isExposedInstance</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if this nested instance's properties are exposed to its parent
+                    component.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-isMask" style="padding: 8px;"><b>isMask</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if this node is a mask, which masks its subsequent siblings.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-isPageDivider" style="padding: 8px;"><b>isPageDivider</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if an empty page node is named with `---` or `***` to act as a divider.
+                </td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-isSkippedSlide" style="padding: 8px;"><b>isSkippedSlide</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if the slide is skipped in presentation mode.</td>
+                <td style="padding: 8px;"><a href="#group-interaction">interaction</a></td>
+            </tr>
+            <tr>
+                <td id="prop-isWideWidth" style="padding: 8px;"><b>isWideWidth</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if a sticky note in FigJam has a wide rectangular shape instead of a
+                    square one.</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-itemReverseZIndex" style="padding: 8px;"><b>itemReverseZIndex</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">Determines the canvas stacking order in an auto-layout. `true` means the first
+                    layer is on top.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-itemSpacing" style="padding: 8px;"><b>itemSpacing</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The distance between children in an auto-layout frame.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-key" style="padding: 8px;"><b>key</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">A unique key for a component or style, used for referencing from libraries.
+                </td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-layoutAlign" style="padding: 8px;"><b>layoutAlign</b></td>
+                <td style="padding: 8px;">'MIN' | ...</td>
+                <td style="padding: 8px;">For a child of an auto-layout, determines if it should stretch along the
+                    parent's counter axis.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-layoutGrids" style="padding: 8px;"><b>layoutGrids</b></td>
+                <td style="padding: 8px;">readonly LayoutGrid[]</td>
+                <td style="padding: 8px;">A list of all layout grids (column, row, or grid) applied to the node.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-layoutGrow" style="padding: 8px;"><b>layoutGrow</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">For a child of an auto-layout, `1` means it stretches along the primary axis,
+                    `0` means fixed size.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-layoutMode" style="padding: 8px;"><b>layoutMode</b></td>
+                <td style="padding: 8px;">'NONE' | ...</td>
+                <td style="padding: 8px;">Determines if the node uses auto-layout (`HORIZONTAL`, `VERTICAL`, `GRID`) or
+                    not (`NONE`).</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-layoutPositioning" style="padding: 8px;"><b>layoutPositioning</b></td>
+                <td style="padding: 8px;">'AUTO' | 'ABSOLUTE'</td>
+                <td style="padding: 8px;">For a child of an auto-layout, `ABSOLUTE` allows manual positioning
+                    independent of the layout flow.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-layoutSizingHorizontal" style="padding: 8px;"><b>layoutSizingHorizontal</b></td>
+                <td style="padding: 8px;">'FIXED' | 'HUG' | 'FILL'</td>
+                <td style="padding: 8px;">The horizontal resizing behavior in an auto-layout (`FIXED`, `HUG` contents,
+                    or `FILL` container).</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-layoutSizingVertical" style="padding: 8px;"><b>layoutSizingVertical</b></td>
+                <td style="padding: 8px;">'FIXED' | 'HUG' | 'FILL'</td>
+                <td style="padding: 8px;">The vertical resizing behavior in an auto-layout (`FIXED`, `HUG` contents, or
+                    `FILL` container).</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-layoutWrap" style="padding: 8px;"><b>layoutWrap</b></td>
+                <td style="padding: 8px;">'NO_WRAP' | 'WRAP'</td>
+                <td style="padding: 8px;">Determines if an auto-layout frame should wrap its children to the next line.
+                </td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-leadingTrim" style="padding: 8px;"><b>leadingTrim</b></td>
+                <td style="padding: 8px;">LeadingTrim | mixed</td>
+                <td style="padding: 8px;">Controls the removal of vertical space above and below text glyphs.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-letterSpacing" style="padding: 8px;"><b>letterSpacing</b></td>
+                <td style="padding: 8px;">LetterSpacing | mixed</td>
+                <td style="padding: 8px;">The spacing between individual characters in the text.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-lineHeight" style="padding: 8px;"><b>lineHeight</b></td>
+                <td style="padding: 8px;">LineHeight | mixed</td>
+                <td style="padding: 8px;">The vertical spacing between lines of text.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-linkUnfurlData" style="padding: 8px;"><b>linkUnfurlData</b></td>
+                <td style="padding: 8px;">LinkUnfurlData</td>
+                <td style="padding: 8px;">Metadata about a link unfurl node.</td>
+                <td style="padding: 8px;"><a href="#group-media">media</a></td>
+            </tr>
+            <tr>
+                <td id="prop-listSpacing" style="padding: 8px;"><b>listSpacing</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The vertical distance between lines in a list.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-locked" style="padding: 8px;"><b>locked</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if the node is locked, preventing user interaction on the canvas.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-mainComponent" style="padding: 8px;"><b>mainComponent</b></td>
+                <td style="padding: 8px;">ComponentNode</td>
+                <td style="padding: 8px;">A reference to the main component from which this instance is derived.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-maskType" style="padding: 8px;"><b>maskType</b></td>
+                <td style="padding: 8px;">MaskType</td>
+                <td style="padding: 8px;">The type of mask (`ALPHA`, `VECTOR`, etc.). Only applies if `isMask` is true.
+                </td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-maxHeight" style="padding: 8px;"><b>maxHeight</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The maximum height of an auto-layout frame or its direct children.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-maxLines" style="padding: 8px;"><b>maxLines</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The maximum number of lines for a text node before it truncates.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-maxWidth" style="padding: 8px;"><b>maxWidth</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The maximum width of an auto-layout frame or its direct children.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-mediaData" style="padding: 8px;"><b>mediaData</b></td>
+                <td style="padding: 8px;">MediaData</td>
+                <td style="padding: 8px;">Metadata about a media node (e.g., video).</td>
+                <td style="padding: 8px;"><a href="#group-media">media</a></td>
+            </tr>
+            <tr>
+                <td id="prop-minHeight" style="padding: 8px;"><b>minHeight</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The minimum height of an auto-layout frame or its direct children.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-minWidth" style="padding: 8px;"><b>minWidth</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The minimum width of an auto-layout frame or its direct children.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-name" style="padding: 8px;"><b>name</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The name of the layer as it appears in the layers panel.</td>
+                <td style="padding: 8px;"><a href="#group-analyse">analyse</a>, <a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-numberOfFixedChildren" style="padding: 8px;"><b>numberOfFixedChildren</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">Determines how many children from the top of the list are fixed in a scrolling
+                    frame.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-numColumns" style="padding: 8px;"><b>numColumns</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The number of columns in a table node.</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-numRows" style="padding: 8px;"><b>numRows</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The number of rows in a table node.</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-opacity" style="padding: 8px;"><b>opacity</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The opacity of the node, from 0 to 1.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-openTypeFeatures" style="padding: 8px;"><b>openTypeFeatures</b></td>
+                <td style="padding: 8px;">object | mixed</td>
+                <td style="padding: 8px;">A large object specifying all enabled or disabled OpenType font features.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-overflowDirection" style="padding: 8px;"><b>overflowDirection</b></td>
+                <td style="padding: 8px;">OverflowDirection</td>
+                <td style="padding: 8px;">Determines the scrolling direction of a frame in presentation mode.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-overlayBackground" style="padding: 8px;"><b>overlayBackground</b></td>
+                <td style="padding: 8px;">OverlayBackground</td>
+                <td style="padding: 8px;">Defines how a frame obscures content beneath it when used as an overlay.</td>
+                <td style="padding: 8px;"><a href="#group-interaction">interaction</a></td>
+            </tr>
+            <tr>
+                <td id="prop-overlayBackgroundInteraction" style="padding: 8px;"><b>overlayBackgroundInteraction</b>
+                </td>
+                <td style="padding: 8px;">OverlayBackgroundInteraction</td>
+                <td style="padding: 8px;">Defines how the user can interact with content behind an overlay.</td>
+                <td style="padding: 8px;"><a href="#group-interaction">interaction</a></td>
+            </tr>
+            <tr>
+                <td id="prop-overlayPositionType" style="padding: 8px;"><b>overlayPositionType</b></td>
+                <td style="padding: 8px;">OverlayPositionType</td>
+                <td style="padding: 8px;">Defines how an overlay is positioned relative to the screen.</td>
+                <td style="padding: 8px;"><a href="#group-interaction">interaction</a></td>
+            </tr>
+            <tr>
+                <td id="prop-overrides" style="padding: 8px;"><b>overrides</b></td>
+                <td style="padding: 8px;">object[]</td>
+                <td style="padding: 8px;">A list of all fields directly overridden on this instance.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-paddingBottom" style="padding: 8px;"><b>paddingBottom</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The bottom padding in an auto-layout frame.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-paddingLeft" style="padding: 8px;"><b>paddingLeft</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The left padding in an auto-layout frame.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-paddingRight" style="padding: 8px;"><b>paddingRight</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The right padding in an auto-layout frame.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-paddingTop" style="padding: 8px;"><b>paddingTop</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The top padding in an auto-layout frame.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-paragraphIndent" style="padding: 8px;"><b>paragraphIndent</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The indentation of the first line of a paragraph.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-paragraphSpacing" style="padding: 8px;"><b>paragraphSpacing</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The vertical distance between paragraphs.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-parent" style="padding: 8px;"><b>parent</b></td>
+                <td style="padding: 8px;">(BaseNode & ChildrenMixin)</td>
+                <td style="padding: 8px;">A reference to the node's parent.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-pointCount" style="padding: 8px;"><b>pointCount</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The number of points on a star or sides of a polygon.</td>
+                <td style="padding: 8px;"><a href="#group-shape">shape</a></td>
+            </tr>
+            <tr>
+                <td id="prop-primaryAxisAlignItems" style="padding: 8px;"><b>primaryAxisAlignItems</b></td>
+                <td style="padding: 8px;">'CENTER' | ...</td>
+                <td style="padding: 8px;">Defines the alignment of children along the primary axis in an auto-layout.
+                </td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-primaryAxisSizingMode" style="padding: 8px;"><b>primaryAxisSizingMode</b></td>
+                <td style="padding: 8px;">'FIXED' | 'AUTO'</td>
+                <td style="padding: 8px;">Defines if the primary axis size is `FIXED` or `AUTO` (hug).</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-prototypeBackgrounds" style="padding: 8px;"><b>prototypeBackgrounds</b></td>
+                <td style="padding: 8px;">readonly Paint[]</td>
+                <td style="padding: 8px;">The background color of the prototype.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-prototypeStartNode" style="padding: 8px;"><b>prototypeStartNode</b></td>
+                <td style="padding: 8px;">FrameNode | ...</td>
+                <td style="padding: 8px;">The starting node for a prototype flow.</td>
+                <td style="padding: 8px;"><a href="#group-interaction">interaction</a></td>
+            </tr>
+            <tr>
+                <td id="prop-reactions" style="padding: 8px;"><b>reactions</b></td>
+                <td style="padding: 8px;">readonly Reaction[]</td>
+                <td style="padding: 8px;">A list of all prototype interactions (e.g., `ON_CLICK`, `NAVIGATE_TO`) on this
+                    node.</td>
+                <td style="padding: 8px;"><a href="#group-interaction">interaction</a></td>
+            </tr>
+            <tr>
+                <td id="prop-relativeTransform" style="padding: 8px;"><b>relativeTransform</b></td>
+                <td style="padding: 8px;">Transform</td>
+                <td style="padding: 8px;">The 3x2 transformation matrix describing the node's position relative to its
+                    parent.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-remote" style="padding: 8px;"><b>remote</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if the component or style is from an external team library.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-removed" style="padding: 8px;"><b>removed</b></td>
+                <td style="padding: 8px;">true</td>
+                <td style="padding: 8px;">Is set to `true` if the node has been deleted from the document.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-resolvedVariableModes" style="padding: 8px;"><b>resolvedVariableModes</b></td>
+                <td style="padding: 8px;">object</td>
+                <td style="padding: 8px;">The final, resolved variable mode for this node for each collection.</td>
+                <td style="padding: 8px;"><a href="#group-meta">meta</a></td>
+            </tr>
+            <tr>
+                <td id="prop-rotation" style="padding: 8px;"><b>rotation</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The rotation of the node in degrees.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-rowIndex" style="padding: 8px;"><b>rowIndex</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The row index of a cell (`TABLE_CELL`) relative to its parent table.</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-scaleFactor" style="padding: 8px;"><b>scaleFactor</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The scale factor applied to an instance.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-sectionContentsHidden" style="padding: 8px;"><b>sectionContentsHidden</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if the contents of a section node are hidden.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-selectedTextRange" style="padding: 8px;"><b>selectedTextRange</b></td>
+                <td style="padding: 8px;">object</td>
+                <td style="padding: 8px;">The currently selected text range within a text node.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-selection" style="padding: 8px;"><b>selection</b></td>
+                <td style="padding: 8px;">readonly SceneNode[]</td>
+                <td style="padding: 8px;">A list of the currently selected nodes on this page.</td>
+                <td style="padding: 8px;"><a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-shapeType" style="padding: 8px;"><b>shapeType</b></td>
+                <td style="padding: 8px;">'STAR' | ...</td>
+                <td style="padding: 8px;">The shape of a `SHAPE_WITH_TEXT` node (e.g., `DIAMOND`, `SPEECH_BUBBLE`).</td>
+                <td style="padding: 8px;"><a href="#group-shape">shape</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokeAlign" style="padding: 8px;"><b>strokeAlign</b></td>
+                <td style="padding: 8px;">'CENTER' | 'INSIDE' | 'OUTSIDE'</td>
+                <td style="padding: 8px;">The alignment of the stroke relative to the shape's boundaries.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokeBottomWeight" style="padding: 8px;"><b>strokeBottomWeight</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The weight of the bottom stroke for nodes with independent stroke weights.
+                </td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokeCap" style="padding: 8px;"><b>strokeCap</b></td>
+                <td style="padding: 8px;">StrokeCap | mixed</td>
+                <td style="padding: 8px;">The decoration applied to the ends of open paths (e.g., `ROUND`, `SQUARE`).
+                </td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokeGeometry" style="padding: 8px;"><b>strokeGeometry</b></td>
+                <td style="padding: 8px;">VectorPaths</td>
+                <td style="padding: 8px;">An array of vector paths representing the stroke areas of the object.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokeJoin" style="padding: 8px;"><b>strokeJoin</b></td>
+                <td style="padding: 8px;">StrokeJoin | mixed</td>
+                <td style="padding: 8px;">The decoration applied to the corners of a path (e.g., `MITER`, `BEVEL`,
+                    `ROUND`).</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokeLeftWeight" style="padding: 8px;"><b>strokeLeftWeight</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The weight of the left stroke for nodes with independent stroke weights.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokeMiterLimit" style="padding: 8px;"><b>strokeMiterLimit</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The miter limit for strokes with a `MITER` join.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokeRightWeight" style="padding: 8px;"><b>strokeRightWeight</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The weight of the right stroke for nodes with independent stroke weights.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokes" style="padding: 8px;"><b>strokes</b></td>
+                <td style="padding: 8px;">readonly Paint[]</td>
+                <td style="padding: 8px;">A list of the paints (colors, gradients) applied to the strokes.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokesIncludedInLayout" style="padding: 8px;"><b>strokesIncludedInLayout</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if strokes are included in auto-layout calculations (like `box-sizing:
+                    border-box`).</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a>, <a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokeStyleId" style="padding: 8px;"><b>strokeStyleId</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The ID of the stroke style applied to this node.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokeTopWeight" style="padding: 8px;"><b>strokeTopWeight</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The weight of the top stroke for nodes with independent stroke weights.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-strokeWeight" style="padding: 8px;"><b>strokeWeight</b></td>
+                <td style="padding: 8px;">number | mixed</td>
+                <td style="padding: 8px;">The weight (thickness) of the stroke in pixels.</td>
+                <td style="padding: 8px;"><a href="#group-colors">colors</a></td>
+            </tr>
+            <tr>
+                <td id="prop-stuckNodes" style="padding: 8px;"><b>stuckNodes</b></td>
+                <td style="padding: 8px;">SceneNode[]</td>
+                <td style="padding: 8px;">A list of nodes (stamps, highlights) that are "stuck" to this node in FigJam.
+                </td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a>, <a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-stuckTo" style="padding: 8px;"><b>stuckTo</b></td>
+                <td style="padding: 8px;">SceneNode</td>
+                <td style="padding: 8px;">The node that this node is "stuck" to in FigJam.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a>, <a href="#group-figjam">figjam</a></td>
+            </tr>
+            <tr>
+                <td id="prop-targetAspectRatio" style="padding: 8px;"><b>targetAspectRatio</b></td>
+                <td style="padding: 8px;">Vector</td>
+                <td style="padding: 8px;">The target aspect ratio for resizing the node.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-text" style="padding: 8px;"><b>text</b></td>
+                <td style="padding: 8px;">TextSublayerNode</td>
+                <td style="padding: 8px;">The text sublayer of a StickyNode.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-textAlignHorizontal" style="padding: 8px;"><b>textAlignHorizontal</b></td>
+                <td style="padding: 8px;">'LEFT' | ...</td>
+                <td style="padding: 8px;">The horizontal alignment of the text (`LEFT`, `CENTER`, `RIGHT`, `JUSTIFIED`).
+                </td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textAlignVertical" style="padding: 8px;"><b>textAlignVertical</b></td>
+                <td style="padding: 8px;">'TOP' | 'CENTER' | 'BOTTOM'</td>
+                <td style="padding: 8px;">The vertical alignment of the text (`TOP`, `CENTER`, `BOTTOM`).</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textAutoResize" style="padding: 8px;"><b>textAutoResize</b></td>
+                <td style="padding: 8px;">'NONE' | ...</td>
+                <td style="padding: 8px;">The resizing behavior of the text box (`WIDTH_AND_HEIGHT`, `HEIGHT`,
+                    `TRUNCATE`).</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textBackground" style="padding: 8px;"><b>textBackground</b></td>
+                <td style="padding: 8px;">LabelSublayerNode</td>
+                <td style="padding: 8px;">The text sublayer of a ConnectorNode.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textCase" style="padding: 8px;"><b>textCase</b></td>
+                <td style="padding: 8px;">TextCase | mixed</td>
+                <td style="padding: 8px;">The case of the text (`UPPER`, `LOWER`, `TITLE`, etc.).</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textDecoration" style="padding: 8px;"><b>textDecoration</b></td>
+                <td style="padding: 8px;">TextDecoration | mixed</td>
+                <td style="padding: 8px;">The decoration of the text (`NONE`, `STRIKETHROUGH`, `UNDERLINE`).</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textDecorationColor" style="padding: 8px;"><b>textDecorationColor</b></td>
+                <td style="padding: 8px;">TextDecorationColor | mixed</td>
+                <td style="padding: 8px;">The color of the text decoration.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textDecorationOffset" style="padding: 8px;"><b>textDecorationOffset</b></td>
+                <td style="padding: 8px;">TextDecorationOffset | mixed</td>
+                <td style="padding: 8px;">The offset of the text decoration.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textDecorationSkipInk" style="padding: 8px;"><b>textDecorationSkipInk</b></td>
+                <td style="padding: 8px;">boolean | mixed</td>
+                <td style="padding: 8px;">`true` if the text decoration skips descenders.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textDecorationStyle" style="padding: 8px;"><b>textDecorationStyle</b></td>
+                <td style="padding: 8px;">TextDecorationStyle | mixed</td>
+                <td style="padding: 8px;">The style of the text decoration (e.g., `SOLID`, `DASHED`).</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textDecorationThickness" style="padding: 8px;"><b>textDecorationThickness</b></td>
+                <td style="padding: 8px;">TextDecorationThickness | mixed</td>
+                <td style="padding: 8px;">The thickness of the text decoration.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textStyleId" style="padding: 8px;"><b>textStyleId</b></td>
+                <td style="padding: 8px;">string | mixed</td>
+                <td style="padding: 8px;">The ID of the text style applied to this node.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-textTruncation" style="padding: 8px;"><b>textTruncation</b></td>
+                <td style="padding: 8px;">'DISABLED' | 'ENDING'</td>
+                <td style="padding: 8px;">`ENDING` if the text truncates with an ellipsis (...) when it overflows.</td>
+                <td style="padding: 8px;"><a href="#group-text">text</a></td>
+            </tr>
+            <tr>
+                <td id="prop-topLeftRadius" style="padding: 8px;"><b>topLeftRadius</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The corner radius of the top-left corner in pixels.</td>
+                <td style="padding: 8px;"><a href="#group-effects">effects</a></td>
+            </tr>
+            <tr>
+                <td id="prop-topRightRadius" style="padding: 8px;"><b>topRightRadius</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The corner radius of the top-right corner in pixels.</td>
+                <td style="padding: 8px;"><a href="#group-effects">effects</a></td>
+            </tr>
+            <tr>
+                <td id="prop-toString" style="padding: 8px;"><b>toString</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">A method that returns a string representation of the node.</td>
+                <td style="padding: 8px;"><i>(not in a group)</i></td>
+            </tr>
+            <tr>
+                <td id="prop-type" style="padding: 8px;"><b>type</b></td>
+                <td style="padding: 8px;">'FRAME' | ...</td>
+                <td style="padding: 8px;">The type of the node (e.g., `FRAME`, `TEXT`, `COMPONENT`).</td>
+                <td style="padding: 8px;"><a href="#group-analyse">analyse</a>, <a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-variantGroupProperties" style="padding: 8px;"><b>variantGroupProperties</b></td>
+                <td style="padding: 8px;">object</td>
+                <td style="padding: 8px;">The variant properties and their possible values for a component set.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-variantProperties" style="padding: 8px;"><b>variantProperties</b></td>
+                <td style="padding: 8px;">object</td>
+                <td style="padding: 8px;">The specific variant properties and their values for this node (e.g.,
+                    `{"Size": "Large"}`).</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-vectorNetwork" style="padding: 8px;"><b>vectorNetwork</b></td>
+                <td style="padding: 8px;">VectorNetwork</td>
+                <td style="padding: 8px;">The detailed vector network data, including vertices and segments.</td>
+                <td style="padding: 8px;"><a href="#group-shape">shape</a></td>
+            </tr>
+            <tr>
+                <td id="prop-vectorPaths" style="padding: 8px;"><b>vectorPaths</b></td>
+                <td style="padding: 8px;">VectorPaths</td>
+                <td style="padding: 8px;">A simplified representation of the vector paths.</td>
+                <td style="padding: 8px;"><a href="#group-shape">shape</a></td>
+            </tr>
+            <tr>
+                <td id="prop-visible" style="padding: 8px;"><b>visible</b></td>
+                <td style="padding: 8px;">boolean</td>
+                <td style="padding: 8px;">`true` if the node is visible.</td>
+                <td style="padding: 8px;"><a href="#group-basic">basic</a></td>
+            </tr>
+            <tr>
+                <td id="prop-widgetId" style="padding: 8px;"><b>widgetId</b></td>
+                <td style="padding: 8px;">string</td>
+                <td style="padding: 8px;">The ID of the widget, as specified in its manifest.</td>
+                <td style="padding: 8px;"><a href="#group-meta">meta</a></td>
+            </tr>
+            <tr>
+                <td id="prop-widgetSyncedState" style="padding: 8px;"><b>widgetSyncedState</b></td>
+                <td style="padding: 8px;">object</td>
+                <td style="padding: 8px;">An object storing the synced state of a widget, readable by other widgets with
+                    the same ID.</td>
+                <td style="padding: 8px;"><a href="#group-meta">meta</a></td>
+            </tr>
+            <tr>
+                <td id="prop-width" style="padding: 8px;"><b>width</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The width of the node.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-x" style="padding: 8px;"><b>x</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The x-coordinate of the node's position relative to its parent.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+            <tr>
+                <td id="prop-y" style="padding: 8px;"><b>y</b></td>
+                <td style="padding: 8px;">number</td>
+                <td style="padding: 8px;">The y-coordinate of the node's position relative to its parent.</td>
+                <td style="padding: 8px;"><a href="#group-layout">layout</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+
 </html>
